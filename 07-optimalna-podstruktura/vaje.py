@@ -20,6 +20,35 @@
 #     [1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7, 10]
 #
 ###############################################################################
+def merge(target, list_1, list_2):
+    i=0
+    j=0
+    k=0
+
+    while i < len(list_1) and j < len(list_2):
+        if list_1[i] <= list_2[j]:
+            target[k] = list_1[i]
+            i += 1
+        else:
+            target[k] = list_2[j]
+            j += 1
+        k += 1
+
+    while i < len(list_1):
+        target[k] = list_1[i]
+        i += 1
+        k += 1
+
+    while j < len(list_2):
+        target[k] = list_2[j]
+        j += 1
+        k += 1
+
+list_1 = [-1, 8]
+list_2 = [1, 2, 3, 4, 5, 6, 7]
+target = [-1 for _ in range(len(list_1) + len(list_2))]
+merge(target, list_1, list_2)
+print(target)
 
 
 ###############################################################################
@@ -37,6 +66,8 @@
 #     >>> a
 #     [2, 3, 4, 5, 10, 11, 15, 17, 18]
 ###############################################################################
+def mergesort(a):
+    
 
 ###############################################################################
 # Na predavanjih ste implementirali imperativno verzijo pivotiranja v OCamlu, 
